@@ -77,6 +77,37 @@ func (a Address) String() string {
 	return fmt.Sprintf("TON/NPI=%d/%d addr=%s", a.TON, a.NPI, a.Addr)
 }
 
+// SetAddr updates address value
+func (a *Address) SetAddr(s string) (e error) {
+	if len(s) == 0 {
+		a.Addr = nil
+	} else if a.TON == TypeAlphanumeric {
+		a.Addr, e = StringToGSM7bit(s)
+	} else {
+		a.Addr, e = teldata.ParseTBCD(s)
+	}
+	return
+}
+
+// Clone this address
+func (a Address) Clone() (b Address) {
+	b.TON = a.TON
+	b.NPI = a.NPI
+	switch addr := a.Addr.(type) {
+	case GSM7bitString:
+		tmp := make([]rune, len(addr))
+		copy(tmp, addr)
+		b.Addr = GSM7bitString(tmp)
+	case teldata.TBCD:
+		tmp := make([]byte, len(addr))
+		copy(tmp, addr)
+		b.Addr = teldata.TBCD(tmp)
+	default:
+		b.Addr = nil
+	}
+	return
+}
+
 // Equal reports a and b are same
 func (a Address) Equal(b Address) bool {
 	if a.TON != b.TON || a.NPI != b.NPI {

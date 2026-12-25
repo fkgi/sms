@@ -83,8 +83,7 @@ func ValidityPeriodOf(t time.Duration, s bool) ValidityPeriod {
 		return vp
 	}
 
-	vp := marshalSCTimeStamp(time.Now().Add(t))
-	return VPAbsolute{vp[0], vp[1], vp[2], vp[3], vp[4], vp[5], vp[6]}
+	return NewAbsoluteVP(time.Now().Add(t))
 }
 
 // VPRelative is relative format VP value
@@ -180,6 +179,11 @@ func (f VPAbsolute) Equal(b ValidityPeriod) bool {
 		}
 	}
 	return true
+}
+
+func NewAbsoluteVP(t time.Time) VPAbsolute {
+	vp := marshalSCTimeStamp(t)
+	return VPAbsolute{vp[0], vp[1], vp[2], vp[3], vp[4], vp[5], vp[6]}
 }
 
 // VPEnhanced is enhanced format VP value

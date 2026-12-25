@@ -14,7 +14,7 @@ type StatusReport struct {
 
 	MMS bool `json:"tp-mms"` // M / More Messages to Send (true=more messages)
 	LP  bool `json:"tp-lp"`  // O / Loop Prevention
-	SRQ bool `json:"tp-srq"` // M / Status Report Qualifier (true=status report shall be returned)
+	SRQ bool `json:"tp-srq"` // M / Status Report Qualifier (true=report for command)
 
 	TMR  byte       `json:"tp-mr"`            // M / Message Reference
 	RA   Address    `json:"tp-ra"`            // M / Destination Address
